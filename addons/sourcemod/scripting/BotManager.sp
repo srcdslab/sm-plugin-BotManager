@@ -46,7 +46,7 @@ public Plugin myinfo =
 	name = "BotManager",
 	author = "Rakeri, Knagg0, maxime1907",
 	description = "Manage bot's name, ping and weapon restictions",
-	version = "1.3.3",
+	version = "1.3.4",
 	url = ""
 }
 
@@ -89,6 +89,8 @@ public void OnPluginEnd()
 
 public void OnConfigsExecuted()
 {
+	// Runs on every map, and the repeating timer survives map changes
+	delete g_hPingTimer;
 	g_hPingTimer = CreateTimer(g_hInterval.FloatValue, ChangeBotsPing, _, TIMER_REPEAT);
 }
 
